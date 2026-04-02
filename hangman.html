@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hangman</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#1e1e1e;
+  color:white;
+  min-height:100vh;
+}
+
+/* Header */
+header{
+  background:#111;
+  padding:15px;
+  font-size:22px;
+  color:white;
+}
+
+header a{
+  color:#4fc3f7;
+  margin-right:20px;
+  text-decoration:none;
+  font-size:16px;
+}
+
+header a:hover{
+  text-shadow: 0 0 6px #4fc3f7;
+}
+
+/* Layout (unchanged) */
+.main{
+  display:flex;
+  flex-direction:column;
+}
+
+/* Question Panel */
+#question{
+  padding:20px;
+  background:#252526;
+  overflow:auto;
+}
+
+/* Language Selection */
+#languageButtons{
+  margin-top:10px;
+  text-align:left;
+}
+
+#languageButtons button{
+  padding:8px 16px;
+  margin-right:8px;
+  margin-bottom:5px;
+  font-size:14px;
+  cursor:pointer;
+  background:#252526;
+  color:white;
+  border:1px solid #4fc3f7;
+}
+
+#languageButtons button:hover{
+  background:#4fc3f7;
+  color:black;
+  box-shadow:0 0 8px #4fc3f7;
+}
+
+/* Compiler Panel */
+#editor{
+  height:600px;
+  background:#1e1e1e;
+  overflow:hidden;
+  position:relative;
+}
+
+/* Iframe */
+iframe{
+  width:110%;
+  height:100%;
+  border:none;
+  margin-left:-50px;
+}
+
+/* Controls */
+.controls{
+  background:#444040;
+  padding:10px;
+  text-align:center;
+  display:none;
+}
+
+/* Headings */
+#question b {
+  color: #4fc3f7;
+}
+
+h3 {
+  color: #4fc3f7;
+}
+
+/* Example boxes */
+#parts {
+  flex: 1;
+  padding: 10px;
+  background: #1e1e1e;
+  border: 1px solid #4fc3f7;
+}
+
+/* Pre text */
+pre{
+  color:#ddd;
+}
+</style>
+</head>
+
+<body>
+
+<header style="padding:5px">
+<h4 style="font-family: Orbitron, sans-serif;"> DebugArena
+<span style="float:right;">
+<a href="questions.html" target="_blank" >Questions Page</a>
+</span>
+</h4>
+</header>
+
+
+<div>
+<div class="controls">
+Language:
+<select id="language">
+<option value="62">Java</option>
+<option value="71">Python</option>
+<option value="50">C</option>
+<option value="54">C++</option>
+</select>
+</div>
+</div>
+
+<div class="main" id="main-container">
+
+<div id="question">
+
+<b>Question 4: Hangman</b><br><br>
+The program is supposed to simulate a simple “Hangman” game.
+
+A random movie is selected from a list.<br>
+All letters are hidden using *.<br>
+The player can guess one letter and the program reveals it wherever it appears in the movie name.<br>
+The player then makes a final guess of the movie name.<br><br>
+
+Buggy behavior: Your task is to debug and fix the program..<br><br>
+
+<div id="2parts" style="display:flex; gap:20px">
+<div id="parts">
+<h3>Example</h3>
+<pre>
+Movie selected: Titanic
+Program Output:
+Hint: *******
+Letter guess: t
+Hint: T**t***
+Guess the movie: titanic
+Correct!
+</pre>
+</div>
+
+<div id="parts">
+<h3>Example Case 1</h3>
+<pre>
+Movie selected: Dangal
+
+Program Output:
+Hint: *******
+Letter guess: a
+Hint: **a**a*
+Guess the movie: avatar
+Wrong! The movie was 'Dhangal'
+</pre>
+</div>
+</div>
+
+<div id="languageButtons">
+<b>Select Language:</b><br>
+<button onclick="loadCCompiler()">C</button>
+<button onclick="loadCplusCompiler()">C++</button>
+<button onclick="loadJavaCompiler()">Java</button>
+<button onclick="loadPythonCompiler()">Python</button>
+</div>
+
+</div>
+
+<div id="divider"></div>
+
+<div id="editor">
+<iframe id="compilerFrame"
+src="https://www.programiz.com/online-compiler/7CgeM3JoDp0d9">
+</iframe>
+</div>
+
+</div>
+
+<div class="controls">
+<button onclick="loadCompiler()">Reload Compiler</button>
+</div>
+
+<div id="output">Output panel (use compiler console above)</div>
+
+
+
+
+<script>
+function loadCCompiler(){
+  window.open("https://www.programiz.com/online-compiler/81ZvYs6GMRE2Q", '_blank');
+  document.getElementById("compilerFrame").src =
+  "https://www.programiz.com/online-compiler/81ZvYs6GMRE2Q";
+}
+
+
+function loadCplusCompiler(){
+  window.open("https://www.programiz.com/online-compiler/2cfYLPtEvgCuJ", '_blank');
+  document.getElementById("compilerFrame").src =
+  "https://www.programiz.com/online-compiler/2cfYLPtEvgCuJ";
+}
+
+function loadJavaCompiler(){
+  window.open("https://www.programiz.com/online-compiler/2YHDm3YKPtseq", '_blank');
+  document.getElementById("compilerFrame").src =
+  "https://www.programiz.com/online-compiler/2YHDm3YKPtseq";
+}
+
+
+function loadPythonCompiler(){
+  window.open("https://www.programiz.com/online-compiler/7CgeM3JoDp0d9", '_blank');
+  document.getElementById("compilerFrame").src =
+  "https://www.programiz.com/online-compiler/7CgeM3JoDp0d9";
+}
+
+
+
+
+
+
+
+/* DRAGGABLE DIVIDER */
+const divider = document.getElementById('divider');
+const left = document.getElementById('question');
+let isDragging = false;
+
+divider.addEventListener('mousedown', () => {
+    isDragging = true;
+    document.body.style.cursor = 'col-resize';
+});
+
+document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+
+    const containerWidth = document.getElementById('main-container').offsetWidth;
+    const offset = e.clientX;
+
+    if(offset > 100 && offset < containerWidth - 100){
+        left.style.width = offset + 'px';
+    }
+});
+
+document.addEventListener('mouseup', () => {
+    isDragging = false;
+    document.body.style.cursor = 'default';
+});
+
+window.addEventListener('storage', function(event) {
+
+  if (event.key === 'timeUp') {
+
+  }
+
+  if (event.key === 'submitted') {
+
+  }
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,557 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Matrix transpose</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  font-family:Poppins, Arial, sans-serif;
+  background:#1e1e1e;
+  color:white;
+  min-height:100vh;
+}
+
+/* Header */
+header{
+  background:#111;
+  padding:15px;
+  font-size:22px;
+  color:white;
+}
+
+header a{
+  color:#4fc3f7;
+  margin-right:20px;
+  text-decoration:none;
+  font-size:16px;
+}
+
+header a:hover{
+  text-shadow: 0 0 6px #4fc3f7;
+}
+
+/* Main layout */
+.main{
+  display:flex;
+  flex-direction:row;
+  width:100%;
+  position:relative;
+  height:420px;
+}
+
+/* Question Panel */
+#question{
+  width:50%;
+  padding:20px;
+  background:#252526;
+  overflow:auto;
+}
+
+/* Editor Panel */
+#editor {
+  flex: 1;
+  min-height: 420px; /* ensure it has a height */
+  background:#1e1e1e;
+  overflow:hidden;
+}
+
+/* Divider */
+#divider{
+  width:5px;
+  background:#4fc3f7;
+  cursor:col-resize;
+  position:relative;
+  z-index:10;
+}
+
+/* Controls */
+.controls{
+  background:#444040;
+  padding:10px;
+  text-align:left;
+}
+
+button{
+  padding:8px 16px;
+  font-size:14px;
+  cursor:pointer;
+  background:#252526;
+  color:white;
+  border:1px solid #4fc3f7;
+  margin-right:5px;
+  margin-top:5px;
+}
+
+button:hover{
+  background:#4fc3f7;
+  color:black;
+  box-shadow:0 0 8px #4fc3f7;
+}
+
+select{
+  padding:6px;
+  background:#252526;
+  color:white;
+  border:1px solid #4fc3f7;
+}
+
+select option{
+  background:#1e1e1e;
+  color:white;
+}
+
+/* Output Panel */
+#output{
+  background:#000;
+  color:#00ff88;
+  padding:12px;
+  height:160px;
+  overflow:auto;
+  white-space:pre-wrap;
+}
+
+/* Headings inside question */
+b, h3{
+  color:#4fc3f7;
+}
+
+/* Preformatted text */
+pre{
+  color:#ddd;
+}
+</style>
+</head>
+
+<body>
+
+<header style="padding:5px">
+<h4 style="font-family: Orbitron, sans-serif;"> DebugArena
+<span style="float:right;font-size:16px;">
+<a href="#" onclick="openQuestions()">Questions Page</a>
+</span>
+</h4>
+</header>
+
+
+
+<div>
+<div class="controls">
+Language:
+<select id="language">
+<option value="62">Java</option>
+<option value="71">Python</option>
+<option value="50">C</option>
+<option value="54">C++</option>
+</select>
+</div>
+</div>
+
+<div class="main" id="main-container">
+
+<div id="question">
+
+<b>Question 2: Matrix transpose</b><br><br>
+
+Write a program to find the transpose of a given `m x n` matrix. The code provided has a bug that you need to debug.
+
+Example:
+<pre>
+Input:
+
+1 2 3
+4 5 6
+
+Expected Output:
+
+1 4
+2 5
+3 6
+</pre>
+Test Case:
+<pre>
+Input:
+
+7 8
+9 10
+11 12
+
+Expected Output:
+
+7 9 11
+8 10 12
+</pre>
+
+<b>Buggy code</b>
+<pre id="buggycode" style="background:#2c2c2c; color:#ff5722; padding:15px; border-left:5px solid #4fc3f7; border-radius:6px; box-shadow:0 0 8px rgba(79,195,247,0.4); overflow:auto;">
+JAVA
+public class Main {
+    public static void main(String[] args) {
+
+        int[][] matrix = {
+            {1, 2, 3},
+            {4, 5, 6   
+        };
+
+        int[][] transpose = new int[3][2];
+
+        // Transpose logic
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 3; j++) {
+                transpose[i][j] = matrix[i][j]; 
+            }
+        }
+
+        // Print transpose
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 2; j++) {
+                System.out.print(transpose[i][j] + " "); 
+            }
+        }
+    }
+}
+</pre>
+
+</div>
+
+<div id="divider"></div>
+<div id="editor"></div>
+
+</div>
+
+<div class="controls">
+
+<button onclick="runCode()">Run</button>
+</div>
+
+<div id="output">Output will appear here...</div>
+
+<!--lock screen logic-->
+<div id="lockScreen" style="
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#000;
+  color:white;
+  z-index:9999;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+">
+  <h2>Session Locked</h2>
+  <input type="password" id="unlockKey" placeholder="Enter key">
+  <button onclick="unlock()">Unlock</button>
+  
+  <div style="margin-top:20px;">
+    <input type="number" id="addMinutes" placeholder="Minutes to add" style="width:120px; padding:5px;">
+    <button onclick="addTime()">Add Minutes</button>
+  </div>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.min.js"></script>
+
+<script>
+let editor;
+
+const defaultMatCode = `
+JAVA
+public class Main {
+    public static void main(String[] args) {
+
+        int[][] matrix = {
+            {1, 2, 3},
+            {4, 5, 6  
+        };
+
+        int[][] transpose = new int[3][2];
+
+        // Transpose logic
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 3; j++) {
+                transpose[i][j] = matrix[i][j]; 
+            }
+        }
+
+        // Print transpose
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 2; j++) {
+                System.out.print(transpose[i][j] + " "); 
+            }
+        }
+    }
+}
+`;
+
+require.config({
+ paths:{vs:'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs'}
+});
+
+require(["vs/editor/editor.main"], function(){
+editor = monaco.editor.create(document.getElementById("editor"), {
+    value: localStorage.getItem("matcode") || defaultMatCode,
+    language: "java",
+    theme: "vs-dark",
+    automaticLayout:true
+});
+
+editor.onDidChangeModelContent(()=>{
+ localStorage.setItem("matcode",editor.getValue());
+});
+});
+
+// Divider
+const divider = document.getElementById('divider');
+const left = document.getElementById('question');
+let isDragging = false;
+
+divider.addEventListener('mousedown', () => {
+    isDragging = true;
+    document.body.style.cursor = 'col-resize';
+});
+
+document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const offset = e.clientX;
+    const containerWidth = document.getElementById('main-container').offsetWidth;
+
+    if(offset > 100 && offset < containerWidth - 100){
+        left.style.width = offset + 'px';
+    }
+});
+
+document.addEventListener('mouseup', () => {
+    isDragging = false;
+    document.body.style.cursor = 'default';
+});
+
+// Base64 helpers
+function encode(str){ return btoa(unescape(encodeURIComponent(str))); }
+function decode(str){ return decodeURIComponent(escape(atob(str))); }
+
+async function runCode(){
+let code = editor.getValue();
+let lang = document.getElementById("language").value;
+document.getElementById("output").innerText = "Running...";
+
+let languageMap = { "62": "java", "71": "python", "50": "c", "54":"cpp" };
+let selectedLang = languageMap[lang];
+let fileName = selectedLang==="java" ? "Main.java" : selectedLang==="python" ? "index.py" : "main.c";
+
+const data = {
+  language: selectedLang,
+  stdin: "",
+  files:[{name:fileName, content:code}]
+};
+
+try{
+const response = await fetch('https://onecompiler-apis.p.rapidapi.com/api/v1/run',{
+    method:'POST',
+    headers:{
+        'x-rapidapi-key':'f16e70cde9msh6c9a9867bd5da85p193555jsn05bba362a889',
+        'x-rapidapi-host':'onecompiler-apis.p.rapidapi.com',
+        'Content-Type':'application/json'
+    },
+    body:JSON.stringify(data)
+});
+const result = await response.json();
+
+let output = result.stdout || result.stderr || result.output || result.message || "No output";
+document.getElementById("output").innerText = output;
+
+}catch(err){
+  document.getElementById("output").innerText = "Error: " + err;
+}
+}
+
+
+
+
+
+
+
+
+// All buggy codes for each language
+const buggyCodes = {
+  "java": `
+
+public class Main {
+    public static void main(String[] args) {
+
+        int[][] matrix = {
+            {1, 2, 3},
+            {4, 5, 6   
+        };
+
+        int[][] transpose = new int[3][2];
+
+        // Transpose logic
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 3; j++) {
+                transpose[i][j] = matrix[i][j]; 
+            }
+        }
+
+        // Print transpose
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 2; j++) {
+                System.out.print(transpose[i][j] + " ");
+            }
+        }
+    }
+}
+`,
+  "c": `
+
+#include <stdio.h>
+
+int main() {
+    int matrix[2][3] = {
+        {1, 2, 3},
+        {4, 5, 6   
+    };
+
+    int transpose[3][2];
+
+    // Transpose logic
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 3; j++) {
+            transpose[i][j] = matrix[i][j]; 
+        }
+    }
+
+    // Print transpose
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 2; j++) {
+            printf("%d ", transpose[i][j])
+        }
+    }
+
+    return 0;
+}
+`,
+  "cpp": `
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int matrix[2][3] = {
+        {1, 2, 3},
+        {4, 5, 6   
+    };
+
+    int transpose[3][2];
+
+    // Transpose logic
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 3; j++) {
+            transpose[i][j] = matrix[i][j]; 
+        }
+    }
+
+    // Print transpose
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 2; j++) {
+            cout << transpose[i][j] << " "; 
+        }
+    }
+
+    return 0;
+}
+`,
+  "python": `
+
+matrix = [
+    [1, 2, 3],
+    [4, 5, 6   
+]
+
+transpose = [[0 for _ in range(2)] for _ in range(3)]
+
+# Transpose logic
+for i in range(2):
+    for j in range(3):
+        transpose[i][j] = matrix[i][j]  
+
+# Print transpose
+for i in range(3):
+    for j in range(2):
+        print(transpose[i][j], end=" ")  
+`
+};
+
+// Map select values to our keys
+const langMap = {
+  "62": "java",
+  "50": "c",
+  "54": "cpp",   // Assuming C++ option value is 54
+  "71": "python"
+};
+
+// Function to load code based on selected language
+function loadCodeForLanguage(langKey){
+  const lang = langMap[langKey];
+  if(!lang) return;
+
+  const code = buggyCodes[lang] || "";
+  if(editor) editor.setValue(localStorage.getItem(`code_${lang}`) || code);
+
+  // Update question side pre tag
+  const questionPre = document.querySelector("#buggycode");
+  if(questionPre) questionPre.textContent = code;
+
+  // Save current language in localStorage
+  localStorage.setItem("selected_language_mat", lang);
+}
+
+// On page load: set initial language
+window.addEventListener("DOMContentLoaded", () => {
+  const langSelect = document.getElementById("language");
+  const savedLang = localStorage.getItem("selected_language_mat") || langSelect.value;
+  langSelect.value = Object.keys(langMap).find(k => langMap[k] === savedLang) || "62";
+  loadCodeForLanguage(langSelect.value);
+
+  langSelect.addEventListener("change", (e)=>{
+    loadCodeForLanguage(e.target.value);
+  });
+});
+
+// Save editor changes per language
+if(editor){
+  editor.onDidChangeModelContent(()=>{
+    const currentLang = localStorage.getItem("selected_language_mat");
+    if(currentLang){
+      localStorage.setItem(`code_${currentLang}`, editor.getValue());
+    }
+  });
+}
+
+
+function openQuestions() {
+    // Reuse same tab named 'questionsTab'
+    window.open('questions.html', 'questionsTab');
+}
+
+window.addEventListener('storage', function(event) {
+
+  if (event.key === 'timeUp') {
+    alert("Time's up! Auto-submitting...");
+
+  }
+
+  if (event.key === 'submitted') {
+    alert("Test has been submitted!");
+
+  }
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>DebugArena - Questions</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins, Arial, sans-serif;
+  background:#1e1e1e;
+  color:white;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+header{
+  background:#111;
+  padding:15px;
+}
+
+header h4{
+  font-family: Orbitron, sans-serif;
+  margin:0;
+  font-size:22px;
+}
+
+/* Layout */
+.container{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* Card */
+.card{
+  background:#252526;
+  padding:40px;
+  border-radius:10px;
+  box-shadow:0 0 15px rgba(79,195,247,0.4);
+  text-align:center;
+  width:350px;
+}
+
+/* Question buttons */
+.qbtn{
+  display:block;
+  margin:12px 0;
+  padding:12px;
+  border:1px solid #4fc3f7;
+  text-decoration:none;
+  color:white;
+  transition:0.2s;
+}
+
+.qbtn:hover{
+  background:#4fc3f7;
+  color:black;
+  box-shadow:0 0 10px #4fc3f7;
+}
+
+/* Timer */
+.timer{
+  margin-top:20px;
+  font-size:22px;
+  color:#4fc3f7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h4>DebugArena</h4>
+  <title> Questions</title>
+</header>
+
+<div class="container">
+  <div class="card">
+
+    <h2 style="color:#4fc3f7;">Debugging Questions</h2>
+
+    <a class="qbtn" href="#" onclick="openQuestion('fibonacci.html', 'q1Tab')">1. Fibonacci Fix</a>
+    <a class="qbtn" href="#" onclick="openQuestion('matrix_transpose.html', 'q2Tab')">2. Matrix Transpose</a>
+    <a class="qbtn" href="#" onclick="openQuestion('tictactoe.html', 'q3Tab')">3. TicTacToe</a>
+    <a class="qbtn" href="#" onclick="openQuestion('hangman.html', 'q4Tab')">4. Hangman game</a>
+
+  </div>
+</div>
+
+<script>
+function openQuestion(url, tabName) {
+    // Opens the question in the same tab if already opened
+    window.open(url, tabName);
+	
+	if (localStorage.getItem('finished') === 'true') {
+    alert("Test already submitted!");
+    document.body.innerHTML = "<h2>Test Submitted</h2>";
+    return;
+  }
+
+  if (localStorage.getItem('timeUp')) {
+    alert("Time's up!");
+    document.body.innerHTML = "<h2>Time's up! Test ended.</h2>";
+    return;
+  }
+
+}
+
+window.addEventListener('storage', function(event) {
+
+  if (event.key === 'timeUp') {
+    alert("Time's up! Auto-submitting...");
+
+  }
+
+  if (event.key === 'submitted') {
+    alert("Test has been submitted!");
+
+  }
+
+});
+</script>
+</body>
+</html>

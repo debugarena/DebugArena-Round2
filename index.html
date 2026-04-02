@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>DebugArena - Start</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins, Arial, sans-serif;
+  background:#1e1e1e;
+  color:white;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Header */
+header{
+  background:#111;
+  padding:15px;
+  font-size:22px;
+  color:white;
+}
+
+header h4{
+  font-family: Orbitron, sans-serif;
+  margin:0;
+}
+
+/* Center container */
+.container{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* Card */
+.card{
+  background:#252526;
+  padding:40px;
+  border-radius:10px;
+  box-shadow:0 0 15px rgba(79,195,247,0.4);
+  text-align:center;
+  width:320px;
+}
+
+/* Input */
+input{
+  width:100%;
+  padding:10px;
+  margin-top:15px;
+  background:#1e1e1e;
+  border:1px solid #4fc3f7;
+  color:white;
+  font-size:14px;
+}
+
+input:focus{
+  outline:none;
+  box-shadow:0 0 6px #4fc3f7;
+}
+
+/* Timer display */
+.timer{
+  margin-top:20px;
+  font-size:28px;
+  font-weight:bold;
+  color:#4fc3f7;
+  text-shadow:0 0 8px #4fc3f7;
+}
+
+/* Button */
+button{
+  margin-top:25px;
+  padding:10px 20px;
+  font-size:16px;
+  cursor:pointer;
+  background:#252526;
+  color:white;
+  border:1px solid #4fc3f7;
+}
+
+button:hover{
+  background:#4fc3f7;
+  color:black;
+  box-shadow:0 0 10px #4fc3f7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h4>DebugArena</h4>
+</header>
+
+<div class="container">
+  <div class="card">
+    
+    <h2 style="color:#4fc3f7;">Round 2</h2>
+
+    <input type="text" id="name" placeholder="Enter any participant name">
+
+    <div class="timer" id="timer">25:00</div>
+
+    <button id="startBtn" onclick="startContest()">Start</button>
+	<button id="finishBtn" style="display:none;">Finish</button>
+	<button id="questionsBtn" style="display:none;" onclick="gotoQuestions()" >Go to Questions</button>	<!--added-->
+
+  </div>
+</div>
+
+
+<div class="container">
+  <div style="max-width:600px;">
+    <h3 style="color:#4fc3f7;">Instructions</h3>
+    <p>
+      This is a <b>Debugging Round</b>.
+    </p>
+
+    <p>
+      You will be given <b>4 code snippets</b> containing errors. Your task is to carefully analyze and debug them.
+    </p>
+
+    <p>
+      You may choose any one of the following programming languages to work with:
+      <b>C, C++, Java, or Python</b>.
+    </p>
+
+    <p>
+      <b>Goal:</b> Fix all errors in the code so that it runs successfully and produces the correct output for all test cases.
+    </p>
+
+    <p>
+      <b>Evaluation Criteria:</b><br>
+      • Number of errors correctly identified and fixed<br>
+      • Number of test cases passed<br>
+      • Accuracy of the final output
+    </p>
+
+    <p>
+      Click <b>Submit</b> once you have completed all questions. This will record your completion time and lock your screen.
+    </p>
+
+    <p style="color:#ff6b6b;">
+      Do not refresh or close the tab during the contest.<br> Click Submit only when they are done.
+    </p>
+  </div>
+
+</div>
+
+
+
+<script>
+const totalTime = 25 * 60; // 5 minutes
+const timerDisplay = document.getElementById('timer');
+const startBtn = document.getElementById('startBtn');
+const finishBtn = document.getElementById('finishBtn');
+const nameInput = document.getElementById('name');
+
+
+
+let timerInterval = null;
+
+// Format mm:ss
+function formatTime(seconds) {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return `${m}:${s < 10 ? '0' : ''}${s}`;
+}
+
+// Update timer
+function updateTimer() {
+  const endTime = localStorage.getItem('endTime');
+  if (!endTime) return;
+
+  const remaining = Math.floor((endTime - Date.now()) / 1000);
+
+  if (remaining <= 0) {
+    clearInterval(timerInterval);
+    timerDisplay.innerText = "00:00";
+    alert("Time's up!");
+	 localStorage.setItem('timeUp', Date.now()); //added
+    return;
+  }
+
+  timerDisplay.innerText = formatTime(remaining);
+}
+
+// START button
+startBtn.addEventListener('click', () => {
+
+const name = nameInput.value.trim();
+  if (name === "") {
+    alert("Please enter participant name before starting!");
+    nameInput.focus();
+    return; // stop execution
+	}
+	localStorage.setItem('started', 'true'); 
+document.getElementById('name').style.display="none";
+  const endTime = Date.now() + totalTime * 1000;
+  localStorage.setItem('endTime', endTime);
+
+  // Toggle buttons
+  startBtn.style.display = "none";
+  finishBtn.style.display = "inline-block"; 
+  localStorage.setItem('submitted', Date.now()); //added
+  questionsBtn.style.display="inline-block"; //added
+  window.open('questions.html', '_blank');
+  // Start timer
+  timerInterval = setInterval(updateTimer, 1000);
+  updateTimer();
+});
+
+
+function gotoQuestions(){
+  window.open("questions.html",'_blank');
+  }
+
+
+window.addEventListener('storage', function(event) { //added block
+
+  if (event.key === 'timeUp') {
+    alert("Time's up! Auto-submitting...");
+    // Optional: redirect or lock UI
+  }
+
+  if (event.key === 'submitted') {
+    alert("Test has been submitted!");
+    // Optional: disable inputs or redirect
+  }
+
+});
+
+
+// FINISH button
+finishBtn.addEventListener('click', () => {
+  clearInterval(timerInterval);
+
+  const endTime = localStorage.getItem('endTime');
+  const remaining = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
+  const timeTaken = totalTime - remaining;
+
+  // Save finished state + final time
+  localStorage.setItem('finished', 'true');
+  localStorage.setItem('finalTime', timeTaken);
+  localStorage.setItem('submitted', Date.now());
+	
+  timerDisplay.innerText = "Finished in: " + formatTime(timeTaken);
+
+  finishBtn.disabled = true;
+  finishBtn.innerText = "Submitted";
+});
+
+// If page reloads mid-contest
+window.onload = () => {
+  const endTime = localStorage.getItem('endTime');
+  const isFinished = localStorage.getItem('finished');
+  const finalTime = localStorage.getItem('finalTime');
+
+if (localStorage.getItem('finished') === 'true') {
+  alert("Test already submitted!");
+}
+
+if (localStorage.getItem('timeUp')) {
+  alert("Time's up!");
+}
+  // ✅ If already finished → DO NOT restart timer
+  if (isFinished === 'true') {
+    startBtn.style.display = "none";
+    finishBtn.style.display = "inline-block";
+    finishBtn.disabled = true;
+    finishBtn.innerText = "Submitted";
+	questionsBtn.style.display="inline-block"; //added
+
+    if (finalTime) {
+      timerDisplay.innerText = "Finished at: " + formatTime(parseInt(finalTime));
+    }
+
+    return;
+  }
+
+  // ✅ If still running
+  if (endTime) {
+    startBtn.style.display = "none";
+    finishBtn.style.display = "inline-block";
+	questionsBtn.style.display="inline-block"; //added
+
+    timerInterval = setInterval(updateTimer, 1000);
+    updateTimer();
+  }
+  
+  if(localStorage.getItem('started') === 'true'){
+        document.getElementById('name').style.display = "none";
+		questionsBtn.style.display="inline-block"; //added
+    }
+	
+
+	
+};
+</script>
+</body>
+</html>
